@@ -21,7 +21,7 @@ _PARAMETERS:_
 _FUNCTION:_ returns all the data from a certain interval that is specified by the caller.  
 _RETURNS:_ BSON containing the result from the search.   
 
-_"app.get("/intern/update-value-latest/:sourceURL", function(req, res)"_  
+**"app.get("/intern/update-value-latest/:sourceURL", function(req, res)"**  
 _PARAMETERS:_ sourceURL, the name of the datasource where the data should be found.  
   
 _FUNCTION:_ returns the latest value from a certain source specified by the caller.  
