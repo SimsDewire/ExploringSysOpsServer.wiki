@@ -10,7 +10,7 @@ This API-call will return all data objects from the source(sourceURL) between tw
 The dates should be in the following format:
 "Tue Oct 04 2016 17:24:00 GMT+0200 (CEST)"
 
-"app.get("/intern/update-values/:sourceURL/:from/:to", function(req, res)"
+"app.get("/intern/update-values/:sourceURL/:from/:to", function(req, res)"  
 PARAMETERS:     sourceURL, the name of the datasource where the data should be found.  
 		from, the start date of a given interval.  
   		to, the end date of a given interval.  
