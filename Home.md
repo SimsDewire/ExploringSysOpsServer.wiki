@@ -40,7 +40,7 @@ _{
 }_  
 
 
-###GET A AMOUNT OF LATEST UPDATES
+###GET AMOUNT OF LATEST UPDATES
 **"app.get("/intern/update-value-latest/:sourceURL", function(req, res)"**  
 _PARAMETERS:_ sourceURL, the name of the datasource where the data should be found.  
   
