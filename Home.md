@@ -24,22 +24,6 @@ _FUNCTION:_ returns all the data from a certain interval that is specified by th
 _RETURNS:_ BSON containing the result from the search.   
 
 _EXAMPLE:_  
-**WITH CALL:**
-
-_"http://localhost:3000/intern/update-value-latest/wwwgooglese/2"
-
-  _{  
-        "_id": "57fb9d990ea2c61ed4c7f517",  
-        "value": "u8xGu",  
-        "__v": 0,  
-        "createdAt": "2016-10-07T20:40:48.096Z"  
-    },  
-    {  
-        "_id": "57fb9c453f473d3364af71fa",  
-        "value": "cZg2n",  
-        "__v": 0,  
-        "createdAt": "2016-10-06T21:58:42.891Z"  
-    }_
 
 ###GET A AMOUNT OF LATEST UPDATES
 **"app.get("/intern/update-value-latest/:sourceURL", function(req, res)"**  
@@ -47,3 +31,19 @@ _PARAMETERS:_ sourceURL, the name of the datasource where the data should be fou
   
 _FUNCTION:_ returns the latest value from a certain source specified by the caller.  
 _RETURNS:_ BSON containing the latest value.  
+
+_EXAMPLE_  
+_GET: "http://localhost:3000/intern/update-value-latest/wwwgooglese/2"_  
+
+_{  
+  "_id": "57fb9d990ea2c61ed4c7f517",  
+  "value": "u8xGu",  
+  "__v": 0,  
+  "createdAt": "2016-10-07T20:40:48.096Z"  
+},  
+{  
+  "_id": "57fb9c453f473d3364af71fa",  
+  "value": "cZg2n",  
+  "__v": 0,  
+  "createdAt": "2016-10-06T21:58:42.891Z"  
+}_
