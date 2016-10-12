@@ -2,13 +2,13 @@ Welcome to the ExploringSysOpsServer wiki!
 
 ## API-CALLS
 ####Quickie:
-**GET INTERVALL**  
+**GET INTERVAL**  
 **URL:** _"/intern/update-values/:sourceURL/:from/:to"_
   
 **GET AMOUNT OF LATEST UPDATES**  
 **URL:** _"/intern/update-value-latest/:sourceURL/:limit"_
 
-###GET INTERVALL
+###GET INTERVAL
 **app.get("/intern/update-values/:sourceURL/:from/:to", function(req, res)**  
 _PARAMETERS:_  
 * sourceURL, the name of the datasource where the data should be found.  
