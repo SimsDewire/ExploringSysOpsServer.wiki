@@ -1,14 +1,12 @@
 Welcome to the ExploringSysOpsServer wiki!
 
 ## API-CALLS
-
-**GET**  
+####Quickie:
+**GET INTERVALL**  
 **URL:** _"/intern/update-values/:sourceURL/:from/:to"_
-
-This API-call will return all data objects from the source(sourceURL) between two dates, from and to.
-
-The dates should be in the following format:  
-_"Tue Oct 04 2016 17:24:00 GMT+0200 (CEST)"_
+  
+**GET AMOUNT OF LATEST UPDATES**  
+**URL:** _"/intern/update-value-latest/:sourceURL/:limit"_
 
 ###GET INTERVALL
 **app.get("/intern/update-values/:sourceURL/:from/:to", function(req, res)**  
