@@ -1,6 +1,6 @@
 Welcome to the ExploringSysOpsServer wiki!
 
-## /*API-CALLS*/
+## API-CALLS
 
 **GET**  
 **URL:** _"/intern/update-values/:sourceURL/:from/:to"_
