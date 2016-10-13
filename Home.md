@@ -62,9 +62,9 @@ _{
 }_
 
 
-**### TEST DATA**
+###**TEST DATA**
 
-**# TEST get api**
+#**TEST get api**
 LINEAR TEST DATA
 app.get('/test/linear', function (req, res) {...}
 to call it: localhost:3002/test/linear
@@ -72,14 +72,14 @@ to call it: localhost:3002/test/linear
 Returns a json object that increases linear to 10 and then decreases.
 var lin ={'Test':'0'};
 
-**# EXPONENTIAL TEST DATA**
+#**EXPONENTIAL TEST DATA**
 app.get('/test/exp', function(req,res){...}
 to call it: localhost:3002/test/exp
 
 Returns a json object that increases exponential to 2200~ and then decreases to 1
 var exp ={'Test':'3'};
 
-**# ARRAY TEST DATA**
+#**ARRAY TEST DATA**
 app.get('/test/barchart', function(req,res){...}
 to call it: localhost:3002/test/barchart
 
