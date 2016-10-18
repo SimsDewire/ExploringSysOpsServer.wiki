@@ -82,10 +82,10 @@ _RETURNS:_ The same value that was sent by the source.
 _EXAMPLE:_  
 _GET: "http://ServerIP:ServerPort/extern/update-values/wwwgooglese/{"value": 1200}"_  
 Will return:  
-_{
-    "value": "1200",
-    "_id": "58060b2fa167962fe4c901ca",
-    "createdAt": "2016-10-18T11:44:47.504Z"
+_{  
+    "value": "1200",  
+    "_id": "58060b2fa167962fe4c901ca",  
+    "createdAt": "2016-10-18T11:44:47.504Z"  
 }_  
 
 
