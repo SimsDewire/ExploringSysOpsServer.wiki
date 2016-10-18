@@ -2,11 +2,18 @@ Welcome to the ExploringSysOpsServer wiki!
 
 ## API-CALLS
 ####Quickie:
-**GET INTERVAL**  
+**GET, INTERVAL**  
 **URL:** _"/intern/update-values/:sourceURL/:from/:to"_
   
-**GET AMOUNT OF LATEST UPDATES**  
+**GET, AMOUNT OF LATEST UPDATES**  
 **URL:** _"/intern/update-value-latest/:sourceURL/:limit"_
+
+**GET, ADD DATA TO DATABASE(done from external source)**  
+**URL:** _"/extern/update-values/:source/:value"_
+
+**POST, API-INFORMATION FROM PLUGIN**  
+**URL:** _"/extern/request-values/"_
+
 
 ###GET INTERVAL
 **app.get("/intern/update-values/:sourceURL/:from/:to", function(req, res)**  
@@ -60,6 +67,26 @@ _{
   "__v": 0,  
   "createdAt": "2016-10-06T21:58:42.891Z"  
 }_
+
+
+###GET, ADD DATA TO DATABASE(done from external source)
+**app.get("/extern/update-values/:source/:value", function(req, res)**  
+_PARAMETERS:_  
+* source, the name of the datasource where the data is sent from.  
+* value, the value that will be stored in the database.  
+
+
+_FUNCTION:_ Is used by external sources to store data in the database.  
+_RETURNS:_ The same value that was sent by the source.  
+
+_EXAMPLE:_  
+_GET: "http://ServerIP:ServerPort/extern/update-values/wwwgooglese/{"value": 1200}"_  
+Will return:  
+_{
+    "value": "1200",
+    "_id": "58060b2fa167962fe4c901ca",
+    "createdAt": "2016-10-18T11:44:47.504Z"
+}_  
 
 
 ###**TEST DATA**
