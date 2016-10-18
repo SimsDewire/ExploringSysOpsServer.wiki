@@ -89,6 +89,42 @@ _{
 }_  
 
 
+###POST, API-INFORMATION FROM PLUGIN  
+
+**app.get("/extern/request-values/", function(req, res)**  
+_PARAMETERS:_  
+* sourceURL, the host.  
+* port, the port number.  
+* path, the path of the api.  
+* method, which method that will be called.  
+
+_FUNCTION:_ To be called from the plugin to get information from certain API.  
+_RETURNS:_ A JSON object that is the same as the external API sends.  
+
+_EXAMPLE:_  
+_POST: "http://ServerIP:ServerPort/extern/request-values/"_  
+_sourceURL: _ "localhost"  
+_port: _ "3000"  
+_path: _ "/intern/update-value-latest/wwwgooglese/2"  
+_method: _ "GET"  
+
+Will return:  
+_[
+    {  
+        "_id": "58060b73a167962fe4c901cc",  
+        "value": "1200",  
+        "__v": 0,  
+        "createdAt": "2016-10-18T11:45:55.241Z"  
+    },  
+    {  
+        "_id": "57fe2d8b33688429f0c58e51",  
+        "value": "1992",  
+        "__v": 0,  
+        "createdAt": "2016-10-12T12:33:15.572Z"  
+    }  
+]_  
+
+
 ###**TEST DATA**
 
 #**TEST get api**
