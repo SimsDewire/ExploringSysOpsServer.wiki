@@ -92,7 +92,7 @@ _{
 ###POST, API-INFORMATION FROM PLUGIN  
 
 **app.get("/extern/request-values/", function(req, res)**  
-_PARAMETERS:_  
+_PARAMETERS:_
 * sourceURL, the host.  
 * port, the port number.  
 * path, the path of the api.  
@@ -121,7 +121,7 @@ _[
         "value": "1992",  
         "__v": 0,  
         "createdAt": "2016-10-12T12:33:15.572Z"  
-    }  
+    }
 ]_  
 
 
