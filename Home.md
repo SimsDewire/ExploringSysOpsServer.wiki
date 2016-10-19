@@ -202,10 +202,10 @@ Welcome to the ExploringSysOpsServer wiki!
   None
 
 * **Data Params**  
-  `sourceHost=[string]`
-  `port=[string]`
-  `path=[string]`
-  `method=[string]`
+  `sourceHost=[string]`  
+  `port=[string]`  
+  `path=[string]`  
+  `method=[string]`  
 
 * **Success Response:**
   * **Code:** 200  
