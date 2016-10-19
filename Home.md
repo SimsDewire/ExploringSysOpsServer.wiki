@@ -6,7 +6,7 @@ Welcome to the ExploringSysOpsServer wiki!
 **URL:** `/intern/update-values/:source/:from/:to`
   
 **GET, AMOUNT OF LATEST UPDATES**  
-**URL:** _"/intern/update-value-latest/:sourceURL/:limit"_
+**URL:** `"/intern/update-value-latest/:sourceURL/:limit"`
 
 **GET, ADD DATA TO DATABASE(done from external source)**  
 **URL:** _"/extern/update-values/:source/:value"_
@@ -76,19 +76,18 @@ Welcome to the ExploringSysOpsServer wiki!
   ```
 ----
 
-##Get All Data Within A Certain Interval
-  Returns all json data between two dates.
+##Get Number of Newest Data From Source 
+  Returns a specified number of objects from a specified source.
 
 * **URL**  
-/intern/update-values/:sourceURL/:from/:to  
+/intern/update-value-latest/:source/:limit  
   
 * **Method:**  
 `GET`  
   
-* **URL Params**    
-  `sourceURL=[string]`  
-  `from=[string]`  
-  `to=[string]`  
+* **URL Params**  
+  `source=[string]`  
+  `limit=[int]`    
 
 * **Data Params**  
   None
@@ -96,17 +95,57 @@ Welcome to the ExploringSysOpsServer wiki!
 * **Success Response:**
   * **Code:** 200  
     **Content:**
-`{"_id": "57fb9c453f473d3364af71f3",  
-  "value": "zb2mE",  
-  "__v": 0,  
-  "createdAt": "2016-06-26T07:39:31.682Z"}`  
+```
+{
+  "_id": [UUID],  
+  "value": [Specfied by Source],  
+  "__v": [int],  
+  "createdAt": [date]
+}
+```  
 
 * **Error Response:**
   * **Code:** 404 NOT FOUND  
     **Content:** `Cannot GET`
 
 * **Sample Call:**  
-  `http://localhost:3000/intern/update-values/wwwgoogle.se/Tue Oct 04 2016 17:30:33 GMT+0200 (CEST)/Tue Nov 04 2016 17:30:33 GMT+0200 (CEST)`
+  * **Call:**
+  ```
+  http://localhost:3000/intern/update-value-latest/  
+         wwwgooglese/  
+         3
+  ```
+  [Try API](http://localhost:3000/intern/update-value-latest/wwwgooglese/3)
+  * **Response:**  
+  ```json
+  [
+    {
+      "_id": "58077e8d1e3e860a00083745",
+      "value": "5500",
+      "__v": 0,
+      "createdAt": "2016-10-19T14:09:17.372Z"
+    },
+    {
+      "_id": "58060b73a167962fe4c901cc",
+      "value": "1200",
+      "__v": 0,
+      "createdAt": "2016-10-18T11:45:55.241Z"
+    },
+    {
+      "_id": "57fe2d8b33688429f0c58e51",
+      "value": "1992",
+      "__v": 0,
+      "createdAt": "2016-10-12T12:33:15.572Z"
+    }
+  ]
+  ```
+----
+
+
+
+
+
+
 
 
 
