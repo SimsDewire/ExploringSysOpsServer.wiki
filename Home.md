@@ -2,10 +2,10 @@ Welcome to the ExploringSysOpsServer wiki!
 
 #API-CALLS
 ####Quickie:
-**GET, INTERVAL**  
+**GET Data From Source Within A Certain Date-Interval**  
 **URL:** `/intern/update-values/:source/:from/:to`
   
-**GET, AMOUNT OF LATEST UPDATES**  
+**GET Number of Newest Data From Source**  
 **URL:** `"/intern/update-value-latest/:sourceURL/:limit"`
 
 **GET, ADD DATA TO DATABASE(done from external source)**  
@@ -34,19 +34,19 @@ Welcome to the ExploringSysOpsServer wiki!
 
 * **Success Response:**
   * **Code:** 200  
-    **Content:**
-```
-{
-  "_id": [UUID],  
-  "value": [Specfied by Source],  
-  "__v": [int],  
-  "createdAt": [date]
-}
-```  
+    **Body:**  
+  ```
+    {
+      "_id": [UUID],  
+      "value": [Specfied by Source],  
+      "__v": [int],  
+      "createdAt": [date]
+    }
+  ```  
 
 * **Error Response:**
   * **Code:** 404 NOT FOUND  
-    **Content:** `Cannot GET`
+    **Body:** `Cannot GET`
 
 * **Sample Call:**  
   * **Call:**
@@ -94,19 +94,19 @@ Welcome to the ExploringSysOpsServer wiki!
 
 * **Success Response:**
   * **Code:** 200  
-    **Content:**
-```
-{
-  "_id": [UUID],  
-  "value": [Specfied by Source],  
-  "__v": [int],  
-  "createdAt": [date]
-}
-```  
+    **Body:**  
+  ```
+    {
+      "_id": [UUID],  
+      "value": [Specfied by Source],  
+      "__v": [int],  
+      "createdAt": [date]
+    }
+  ```  
 
 * **Error Response:**
   * **Code:** 404 NOT FOUND  
-    **Content:** `Cannot GET`
+    **Body:** `Cannot GET`
 
 * **Sample Call:**  
   * **Call:**
@@ -138,6 +138,56 @@ Welcome to the ExploringSysOpsServer wiki!
       "createdAt": "2016-10-12T12:33:15.572Z"
     }
   ]
+  ```
+----
+
+##Push Data To The Database From Source 
+  Returns the data that was pushed.
+
+* **URL**  
+/extern/update-values/:source/:value  
+  
+* **Method:**  
+`GET`  
+  
+* **URL Params**  
+  `source=[string]`  
+  `value=[JSON]`    
+
+* **Data Params**  
+  None
+
+* **Success Response:**
+  * **Code:** 200  
+    **Body:**  
+  ```
+    {
+      "_id": [UUID],  
+      "value": [Specfied by Source],  
+      "__v": [int],  
+      "createdAt": [date]
+    }
+  ```  
+
+* **Error Response:**
+  * **Code:** 404 NOT FOUND  
+    **Body:** `Cannot GET`
+
+* **Sample Call:**  
+  * **Call:**
+  ```
+  http://localhost:3000/extern/update-values/
+         testSource/
+         {"value": 1200}
+  ```
+  [Try API](http://localhost:3000/extern/update-values/testSource/{"value": 1200})
+  * **Response:**  
+  ```json
+  {
+    "value": "1200",
+    "_id": "58078ac31e3e860a00083747",
+    "createdAt": "2016-10-19T15:01:23.759Z"
+  }
   ```
 ----
 
