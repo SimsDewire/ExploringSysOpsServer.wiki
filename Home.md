@@ -1,9 +1,9 @@
 Welcome to the ExploringSysOpsServer wiki!
 
-## API-CALLS
+#API-CALLS
 ####Quickie:
 **GET, INTERVAL**  
-**URL:** _"/intern/update-values/:sourceURL/:from/:to"_
+**URL:** `/intern/update-values/:source/:from/:to`
   
 **GET, AMOUNT OF LATEST UPDATES**  
 **URL:** _"/intern/update-value-latest/:sourceURL/:limit"_
@@ -13,6 +13,102 @@ Welcome to the ExploringSysOpsServer wiki!
 
 **POST, API-INFORMATION FROM PLUGIN**  
 **URL:** _"/extern/request-values/"_
+
+
+##Get Data From Source Within A Certain Date-Interval
+  Returns all json data between two dates.
+
+* **URL**  
+/intern/update-values/:source/:from/:to  
+  
+* **Method:**  
+`GET`  
+  
+* **URL Params**  
+  `source=[string]`  
+  `from=[date]`  
+  `to=[date]`  
+
+* **Data Params**  
+  None
+
+* **Success Response:**
+  * **Code:** 200  
+    **Content:**
+```
+{
+  "_id": [UUID],  
+  "value": [Specfied by Source],  
+  "__v": [int],  
+  "createdAt": [date]
+}
+```  
+
+* **Error Response:**
+  * **Code:** 404 NOT FOUND  
+    **Content:** `Cannot GET`
+
+* **Sample Call:**  
+  * **Call:**
+  ```
+  http://localhost:3000/intern/update-values/
+         wwwgooglese/
+         Tue Oct 17 2016 17:30:33 GMT+0200 (CEST)/
+         Tue Nov 04 2016 17:30:33 GMT+0200 (CEST)
+  ```
+  [Try API](http://localhost:3000/intern/update-values/wwwgooglese/Tue Oct 17 2016 17:30:33 GMT+0200 (CEST)/Tue Nov 04 2016 17:30:33 GMT+0200 (CEST))
+  * **Response:**  
+  ```json
+  [
+    {
+      "_id": "58060b73a167962fe4c901cc",
+      "value": "1200",
+      "__v": 0,
+      "createdAt": "2016-10-18T11:45:55.241Z"
+    },
+    {
+      "_id": "58077e8d1e3e860a00083745",
+      "value": "5500",
+      "__v": 0,
+      "createdAt": "2016-10-19T14:09:17.372Z"
+    }
+  ]
+  ```
+----
+
+##Get All Data Within A Certain Interval
+  Returns all json data between two dates.
+
+* **URL**  
+/intern/update-values/:sourceURL/:from/:to  
+  
+* **Method:**  
+`GET`  
+  
+* **URL Params**    
+  `sourceURL=[string]`  
+  `from=[string]`  
+  `to=[string]`  
+
+* **Data Params**  
+  None
+
+* **Success Response:**
+  * **Code:** 200  
+    **Content:**
+`{"_id": "57fb9c453f473d3364af71f3",  
+  "value": "zb2mE",  
+  "__v": 0,  
+  "createdAt": "2016-06-26T07:39:31.682Z"}`  
+
+* **Error Response:**
+  * **Code:** 404 NOT FOUND  
+    **Content:** `Cannot GET`
+
+* **Sample Call:**  
+  `http://localhost:3000/intern/update-values/wwwgoogle.se/Tue Oct 04 2016 17:30:33 GMT+0200 (CEST)/Tue Nov 04 2016 17:30:33 GMT+0200 (CEST)`
+
+
 
 
 ###GET INTERVAL
