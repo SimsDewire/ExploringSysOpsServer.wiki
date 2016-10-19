@@ -2,16 +2,16 @@ Welcome to the ExploringSysOpsServer wiki!
 
 #API-CALLS
 ####Quickie:
-[Get Data From Source Within A Certain Date-Interval](#Get Data From Source Within A Certain Date-Interval)
+**[Get Data From Source Within A Certain Date-Interval](#get-data-from-source-within-a-certain-date-interval)**  
 **URL:** `/intern/update-values/:source/:from/:to`
   
-####Get Number of Newest Data From Source
+**[Get Number of Newest Data From Source](#get-number-of-newest-data-from-source)**  
 **URL:** `/intern/update-value-latest/:sourceURL/:limit`
 
-####Push Data To The Database From Source
+**[Push Data To The Database From Source](#push-data-to-the-database-from-source)**  
 **URL:** `/extern/update-values/:source/:value`
 
-####Get Data From External Source (for plugin)
+**[Get Data From External Source (for plugin)](#get-data-from-external-source-for-plugin)**  
 **URL:** `/extern/request-values/`
 
 
