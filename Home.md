@@ -6,13 +6,13 @@ Welcome to the ExploringSysOpsServer wiki!
 **URL:** `/intern/update-values/:source/:from/:to`
   
 **GET Number of Newest Data From Source**  
-**URL:** `"/intern/update-value-latest/:sourceURL/:limit"`
+**URL:** `/intern/update-value-latest/:sourceURL/:limit`
 
-**GET, ADD DATA TO DATABASE(done from external source)**  
-**URL:** `"/extern/update-values/:source/:value"`
+**Push Data To The Database From Source**  
+**URL:** `/extern/update-values/:source/:value`
 
-**POST, API-INFORMATION FROM PLUGIN**  
-**URL:** `"/extern/request-values/"`
+**Get Data From External Source (for plugin)**  
+**URL:** `/extern/request-values/`
 
 
 ##Get Data From Source Within A Certain Date-Interval
