@@ -164,7 +164,6 @@ Welcome to the ExploringSysOpsServer wiki!
     {
       "_id": [UUID],  
       "value": [Specfied by Source],  
-      "__v": [int],  
       "createdAt": [date]
     }
   ```  
@@ -188,6 +187,70 @@ Welcome to the ExploringSysOpsServer wiki!
     "_id": "58078ac31e3e860a00083747",
     "createdAt": "2016-10-19T15:01:23.759Z"
   }
+  ```
+----
+
+##Get Data From External Source (for plugin) 
+  Returns the data that the external source sends.
+
+* **URL**  
+/extern/request-values/  
+  
+* **Method:**  
+`POST`  
+  
+* **URL Params**  
+  None
+
+* **Data Params**  
+  `sourceHost=[string]`
+  `port=[string]`
+  `path=[string]`
+  `method=[string]`
+
+* **Success Response:**
+  * **Code:** 200  
+    **Body:**  
+  ```
+  {
+      "_id": [UUID],  
+      "value": [Specfied by Source],  
+      "__v": [int],  
+      "createdAt": [date]
+  }
+  ```  
+
+* **Error Response:**
+  * **Code:** 404 NOT FOUND  
+    **Body:** `Cannot GET`
+
+* **Sample Call:**  
+  * **Call([Postman](https://chrome.google.com/webstore/detail/postman-launcher/igofndmniooofoabmmpfonmdnhgchoka)):**
+  ```
+  http://localhost:3000/extern/request-values/
+
+  sourceHost = localhost
+  port = 3000
+  path = /intern/update-value-latest/wwwgooglese/2
+  method = GET
+  ``` 
+
+  * **Response:**  
+  ```json
+  [
+    {
+      "_id": "58077e8d1e3e860a00083745",
+      "value": "5500",
+      "__v": 0,
+      "createdAt": "2016-10-19T14:09:17.372Z"
+    },
+    {
+      "_id": "58060b73a167962fe4c901cc",
+      "value": "1200",
+      "__v": 0,
+      "createdAt": "2016-10-18T11:45:55.241Z"
+    }
+  ]
   ```
 ----
 
