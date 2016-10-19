@@ -46,7 +46,17 @@ Welcome to the ExploringSysOpsServer wiki!
 
 * **Error Response:**
   * **Code:** 404 NOT FOUND  
-    **Body:** `Cannot GET`
+    **Body:** `Cannot GET`  
+    OR  
+  * **Code:** 200  
+    **Body:**  
+  ```
+    {
+      "error": "1",
+      "message": "Wrong JSON object was sent!",
+      "_id": "580794541e3e860a00083749"
+    }
+  ```  
 
 * **Sample Call:**  
   * **Call([Try](http://localhost:3000/intern/update-values/wwwgooglese/Tue Oct 17 2016 17:30:33 GMT+0200 (CEST)/Tue Nov 04 2016 17:30:33 GMT+0200 (CEST))):**
@@ -106,7 +116,17 @@ Welcome to the ExploringSysOpsServer wiki!
 
 * **Error Response:**
   * **Code:** 404 NOT FOUND  
-    **Body:** `Cannot GET`
+    **Body:** `Cannot GET`  
+    OR  
+  * **Code:** 200  
+    **Body:**  
+  ```
+    {
+      "error": "1",
+      "message": "Wrong JSON object was sent!",
+      "_id": "580794541e3e860a00083749"
+    }
+  ```  
 
 * **Sample Call:**  
   * **Call([Try](http://localhost:3000/intern/update-value-latest/wwwgooglese/3)):**
@@ -169,7 +189,17 @@ Welcome to the ExploringSysOpsServer wiki!
 
 * **Error Response:**
   * **Code:** 404 NOT FOUND  
-    **Body:** `Cannot GET`
+    **Body:** `Cannot GET`  
+    OR  
+  * **Code:** 200  
+    **Body:**  
+  ```
+    {
+      "error": "1",
+      "message": "Wrong JSON object was sent!",
+      "_id": "580794541e3e860a00083749"
+    }
+  ```  
 
 * **Sample Call:**  
   * **Call([Try](http://localhost:3000/extern/update-values/testSource/{"value": 1200})):**
@@ -221,7 +251,17 @@ Welcome to the ExploringSysOpsServer wiki!
 
 * **Error Response:**
   * **Code:** 404 NOT FOUND  
-    **Body:** `Cannot GET`
+    **Body:** `Cannot GET`  
+    OR  
+  * **Code:** 200  
+    **Body:**  
+  ```
+    {
+      "error": "1",
+      "message": "Wrong JSON object was sent!",
+      "_id": "580794541e3e860a00083749"
+    }
+  ```  
 
 * **Sample Call:**  
   * **Call([Try With Postman](https://chrome.google.com/webstore/detail/postman-launcher/igofndmniooofoabmmpfonmdnhgchoka)):**
