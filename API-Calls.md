@@ -336,13 +336,13 @@
   * **Response:**  
   ```json
   [
-  {
-    "result": {
-      "URL": "testsourcecom",
-      "_id": "5832e6414a82432fc0d358e8",
-      "updatedAt": "2016-11-21T12:19:13.363Z"
+    {
+      "result": {
+        "URL": "testsourcecom",
+        "_id": "5832e6414a82432fc0d358e8",
+        "updatedAt": "2016-11-21T12:19:13.363Z"
+      }
     }
-  }
   ]
   ```
 ----
