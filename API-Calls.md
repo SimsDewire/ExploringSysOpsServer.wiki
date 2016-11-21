@@ -297,32 +297,34 @@
   None  
 
 * **Data Params**  
-  ``  
-  ``  
+  `source : "test.source.com"`   
 
 * **Success Response:**
   * **Code:** 200  
     **Body:**  
   ```
-    {
-      "_id": [UUID],  
-      #CHECK ON THIS,  
-      "createdAt": [date]
+  {
+    "result": {
+      "URL": [String],
+      "_id": [UUID],
+      "updatedAt": [date]
     }
+  }
   ```  
 
 * **Error Response:**
   * **Code:** 404 NOT FOUND  
     **Body:** `Cannot POST`  
     OR  
-  * **Code:** 200  
+  * **Code:** 400  
     **Body:**  
   ```json
-    {
-      "error": "1",
-      "message": "Wrong JSON object was sent!",
-      "_id": "580794541e3e860a00083749"
+  {
+    "result": {
+      "error": 1,
+      "message": "Something went wrong!"
     }
+  }
   ```  
 
 * **Sample Call:**  
@@ -334,16 +336,13 @@
   * **Response:**  
   ```json
   [
-    {
-      "_id": "58060b73a167962fe4c901cc",
-      #CHECK ON THIS,  
-      "createdAt": "2016-10-18T11:45:55.241Z"
-    },
-    {
-      "_id": "58077e8d1e3e860a00083745",
-      #CHECK ON THIS,  
-      "createdAt": "2016-10-19T14:09:17.372Z"
+  {
+    "result": {
+      "URL": "testsourcecom",
+      "_id": "5832e6414a82432fc0d358e8",
+      "updatedAt": "2016-11-21T12:19:13.363Z"
     }
+  }
   ]
   ```
 ----
