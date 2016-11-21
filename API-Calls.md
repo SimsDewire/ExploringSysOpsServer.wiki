@@ -6,11 +6,14 @@
 **[Get Number of Newest Data From Source](#get-number-of-newest-data-from-source)**  
 **URL:** `/intern/update-value-latest/:sourceURL/:limit`
 
-**[Push Data To The Database From Source](#push-data-to-the-database-from-source)**  
+**[Post Data To The Database From Source](#post-data-to-the-database-from-source)**  
 **URL:** `/extern/update-values/:source/:value`
 
-**[Get Data From External Source (for plugin)](#get-data-from-external-source-for-plugin)**  
+**[Post To Get Data From External Source (for plugin)](#get-data-from-external-source-for-plugin)**  
 **URL:** `/extern/request-values/`
+
+**[Post New Sources To Database](#post-new-source-to-database)**  
+**URL:** `/intern/add-source`
 
 
 ##Get Data From Source Within A Certain Date-Interval
@@ -37,7 +40,6 @@
     {
       "_id": [UUID],  
       "value": [Specfied by Source],  
-      "__v": [int],  
       "createdAt": [date]
     }
   ```  
@@ -70,14 +72,12 @@
   [
     {
       "_id": "58060b73a167962fe4c901cc",
-      "value": "1200",
-      "__v": 0,
+      "value": "1200",  
       "createdAt": "2016-10-18T11:45:55.241Z"
     },
     {
       "_id": "58077e8d1e3e860a00083745",
-      "value": "5500",
-      "__v": 0,
+      "value": "5500",  
       "createdAt": "2016-10-19T14:09:17.372Z"
     }
   ]
@@ -107,7 +107,6 @@
     {
       "_id": [UUID],  
       "value": [Specfied by Source],  
-      "__v": [int],  
       "createdAt": [date]
     }
   ```  
@@ -138,41 +137,38 @@
   [
     {
       "_id": "58077e8d1e3e860a00083745",
-      "value": "5500",
-      "__v": 0,
+      "value": "5500",  
       "createdAt": "2016-10-19T14:09:17.372Z"
     },
     {
       "_id": "58060b73a167962fe4c901cc",
-      "value": "1200",
-      "__v": 0,
+      "value": "1200",  
       "createdAt": "2016-10-18T11:45:55.241Z"
     },
     {
       "_id": "57fe2d8b33688429f0c58e51",
-      "value": "1992",
-      "__v": 0,
+      "value": "1992",  
       "createdAt": "2016-10-12T12:33:15.572Z"
     }
   ]
   ```
 ----
 
-##Push Data To The Database From Source 
-  Returns the data that was pushed.
+##Post Data To The Database From Source 
+  Returns the data that was posted.
 
 * **URL**  
-/extern/update-values/:source/:value  
+/extern/update-values/  
   
 * **Method:**  
-`GET`  
+`POST`  
   
 * **URL Params**  
-  `source=[string]`  
-  `value=[JSON]`    
+  None
 
 * **Data Params**  
-  None
+  `source=[string]`  
+  `value=[JSON]`  
 
 * **Success Response:**
   * **Code:** 200  
@@ -187,7 +183,7 @@
 
 * **Error Response:**
   * **Code:** 404 NOT FOUND  
-    **Body:** `Cannot GET`  
+    **Body:** `Cannot POST`  
     OR  
   * **Code:** 200  
     **Body:**  
@@ -200,12 +196,13 @@
   ```  
 
 * **Sample Call:**  
-  * **Call([Try](http://localhost:3000/extern/update-values/testSource/{"value": 1200})):**
+  * **Call:**
   ```
   http://localhost:3000/extern/update-values/
-         testSource/
-         {"value": 1200}
-  ```
+
+  sourceURL = "http://www.exampleAPI.com/this/is/path/"
+  value     = 1200
+  ``` 
   
   * **Response:**  
   ```json
@@ -242,7 +239,6 @@
   {
       "_id": [UUID],  
       "value": [Specfied by Source],  
-      "__v": [int],  
       "createdAt": [date]
   }
   ```  
@@ -277,14 +273,12 @@
   [
     {
       "_id": "58077e8d1e3e860a00083745",
-      "value": "5500",
-      "__v": 0,
+      "value": "5500",  
       "createdAt": "2016-10-19T14:09:17.372Z"
     },
     {
       "_id": "58060b73a167962fe4c901cc",
-      "value": "1200",
-      "__v": 0,
+      "value": "1200",  
       "createdAt": "2016-10-18T11:45:55.241Z"
     }
   ]
