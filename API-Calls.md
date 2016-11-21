@@ -288,10 +288,10 @@
   Adds a source to the source-collection in the database
 
 * **URL**  
-/intern/add-source  
+  /intern/add-source  
   
 * **Method:**  
-`POST`  
+  `POST`  
   
 * **URL Params**  
   None  
