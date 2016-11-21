@@ -1,5 +1,3 @@
-Welcome to the ExploringSysOpsServer wiki!
-
 #API-CALLS
 ####Quickie:
 **[Get Data From Source Within A Certain Date-Interval](#get-data-from-source-within-a-certain-date-interval)**  
