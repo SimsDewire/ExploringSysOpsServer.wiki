@@ -15,74 +15,6 @@
 **[Post To Add New Sources To Database](#post-to-add-new-source-to-database)**  
 **URL:** `/intern/add-source`
 
-
-##Post To Add New Source To Database
-  Adds a source to the source-collection in the database
-
-* **URL**  
-/intern/add-source  
-  
-* **Method:**  
-`POST`  
-  
-* **URL Params**  
-  None  
-
-* **Data Params**  
-  ``  
-  ``  
-
-* **Success Response:**
-  * **Code:** 200  
-    **Body:**  
-  ```
-    {
-      "_id": [UUID],  
-      #CHECK ON THIS,  
-      "createdAt": [date]
-    }
-  ```  
-
-* **Error Response:**
-  * **Code:** 404 NOT FOUND  
-    **Body:** `Cannot GET`  
-    OR  
-  * **Code:** 200  
-    **Body:**  
-  ```json
-    {
-      "error": "1",
-      "message": "Wrong JSON object was sent!",
-      "_id": "580794541e3e860a00083749"
-    }
-  ```  
-
-* **Sample Call:**  
-  * **Call:**
-  ```
-  http://localhost:3000/intern/add-source
-  ```
-  
-  * **Response:**  
-  ```json
-  [
-    {
-      "_id": "58060b73a167962fe4c901cc",
-      #CHECK ON THIS,  
-      "createdAt": "2016-10-18T11:45:55.241Z"
-    },
-    {
-      "_id": "58077e8d1e3e860a00083745",
-      #CHECK ON THIS,  
-      "createdAt": "2016-10-19T14:09:17.372Z"
-    }
-  ]
-  ```
-----
-
-
-
-
 ##Get Data From Source Within A Certain Date-Interval
   Returns all json data between two dates.
 
@@ -351,6 +283,72 @@
   ]
   ```
 ----
+
+##Post To Add New Source To Database
+  Adds a source to the source-collection in the database
+
+* **URL**  
+/intern/add-source  
+  
+* **Method:**  
+`POST`  
+  
+* **URL Params**  
+  None  
+
+* **Data Params**  
+  ``  
+  ``  
+
+* **Success Response:**
+  * **Code:** 200  
+    **Body:**  
+  ```
+    {
+      "_id": [UUID],  
+      #CHECK ON THIS,  
+      "createdAt": [date]
+    }
+  ```  
+
+* **Error Response:**
+  * **Code:** 404 NOT FOUND  
+    **Body:** `Cannot POST`  
+    OR  
+  * **Code:** 200  
+    **Body:**  
+  ```json
+    {
+      "error": "1",
+      "message": "Wrong JSON object was sent!",
+      "_id": "580794541e3e860a00083749"
+    }
+  ```  
+
+* **Sample Call:**  
+  * **Call:**
+  ```
+  http://localhost:3000/intern/add-source
+  ```
+  
+  * **Response:**  
+  ```json
+  [
+    {
+      "_id": "58060b73a167962fe4c901cc",
+      #CHECK ON THIS,  
+      "createdAt": "2016-10-18T11:45:55.241Z"
+    },
+    {
+      "_id": "58077e8d1e3e860a00083745",
+      #CHECK ON THIS,  
+      "createdAt": "2016-10-19T14:09:17.372Z"
+    }
+  ]
+  ```
+----
+
+
 
 ###**TEST DATA**
 
