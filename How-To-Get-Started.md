@@ -1,4 +1,4 @@
-##This is how one gets started with the sesrver:
+##This is how one gets started with the server:
 
 To run the server, Node.js and NPM must be installed. Then, what you do is:  
 ```
